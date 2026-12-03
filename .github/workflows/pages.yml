@@ -7,6 +7,7 @@ on:
       - "manifest.webmanifest"
       - "icon.svg"
       - "sw.js"
+      - "data/signals.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
