@@ -1,0 +1,17 @@
+{
+  "updated_at": null,
+  "source": "KuCoin public market data",
+  "counts": {
+    "BUY": 0,
+    "WATCH": 0,
+    "SELL": 0,
+    "WAIT": 0
+  },
+  "hunter_counts": {
+    "Early Momentum Watch": 0,
+    "Accumulation Watch": 0,
+    "Breakout Watch": 0,
+    "Confirmed Entry": 0
+  },
+  "coins": []
+}
