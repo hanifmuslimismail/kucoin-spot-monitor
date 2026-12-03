@@ -1,29 +1,65 @@
 <!doctype html>
 <html lang="ms"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d18"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KuCoin Monitor">
-<meta name="description" content="Pemantau KuCoin Spot Signal Scanner"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>KuCoin Spot Monitor</title>
+<meta name="theme-color" content="#080d18"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KuCoin Monitor">
+<meta name="description" content="Pemantau live KuCoin Spot Signal Scanner"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>KuCoin Spot Monitor</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111a2b;--line:#25334a;--muted:#9aa9bf;--text:#f3f6fb;--green:#28c78a;--yellow:#f4bd4f;--red:#fa6868}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{padding:22px 18px 16px;background:linear-gradient(145deg,#14233b,#080d18 75%);border-bottom:1px solid var(--line)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:19px;font-weight:800}.live{font-size:11px;color:var(--green);border:1px solid #23684f;border-radius:99px;padding:6px 9px}
-h1{font-size:25px;margin:20px 0 6px}p{color:var(--muted);line-height:1.5;margin:0}main{padding:16px;max-width:900px;margin:auto}
+h1{font-size:25px;margin:20px 0 6px}p{color:var(--muted);line-height:1.5;margin:0}main{padding:16px;max-width:1000px;margin:auto}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 10px}.num{font-size:25px;font-weight:800}.label{font-size:11px;color:var(--muted);margin-top:4px}.buy{color:var(--green)}.watch{color:var(--yellow)}.sell{color:var(--red)}
 .actions{display:flex;gap:9px;margin:12px 0 16px}.btn{flex:1;text-align:center;padding:13px 10px;border-radius:12px;text-decoration:none;font-weight:700;background:#1d8d69;color:white;border:0;font-size:14px}.btn.secondary{background:#1a263a;border:1px solid var(--line);color:var(--text)}
 .note{font-size:12px;background:#111a2b;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);margin:12px 0 16px}.section{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}.section h2{font-size:16px;margin:0}
-.frame-wrap{height:70vh;min-height:580px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d1422}iframe{width:100%;height:100%;border:0;background:#0d1422}footer{text-align:center;color:#77869d;font-size:11px;padding:18px}
-@media(max-width:420px){.cards{gap:7px}.card{padding:11px 8px}.num{font-size:22px}.label{font-size:10px}.frame-wrap{height:72vh;min-height:560px}}
+.hunters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hunter{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px}.hunter b{display:block;font-size:20px}.hunter span{font-size:10px;color:var(--muted)}
+.controls{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}select,input{background:#111a2b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:13px;min-width:0;flex:1}
+.list{display:grid;gap:9px}.coin{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px}.coinhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.pair{font-weight:800}.pill{font-size:10px;border-radius:99px;padding:5px 8px;background:#26354b}.pill.BUY{color:var(--green)}.pill.WATCH{color:var(--yellow)}.pill.SELL{color:var(--red)}.meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}.reason{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+footer{text-align:center;color:#77869d;font-size:11px;padding:18px}
+@media(max-width:420px){.cards,.hunters{gap:7px}.card{padding:11px 8px}.num{font-size:22px}.label{font-size:10px}.hunter{padding:9px 7px}.hunter b{font-size:18px}.hunter span{font-size:9px}}
 </style></head><body>
-<header><div class="top"><div class="brand">📈 KUCOIN MONITOR</div><div class="live">● MARKET DATA</div></div><h1>Spot Signal Monitor</h1><p>Pantau signal scanner KuCoin terus dari iPhone.</p></header>
+<header><div class="top"><div class="brand">📈 KUCOIN MONITOR</div><div class="live" id="status">● MENYAMBUNG</div></div><h1>Spot Signal Monitor</h1><p>Pantau signal scanner KuCoin terus dari iPhone.</p></header>
 <main>
-<div class="cards"><div class="card"><div class="num buy">BUY</div><div class="label">Setup disahkan</div></div><div class="card"><div class="num watch">WATCH</div><div class="label">Pre-breakout</div></div><div class="card"><div class="num sell">SELL</div><div class="label">Amaran pegangan</div></div><div class="card"><div class="num">WAIT</div><div class="label">Belum cukup syarat</div></div></div>
+<div class="cards">
+<div class="card"><div class="num buy" id="buy">—</div><div class="label">BUY · Setup disahkan</div></div>
+<div class="card"><div class="num watch" id="watch">—</div><div class="label">WATCH · Pre-breakout</div></div>
+<div class="card"><div class="num sell" id="sell">—</div><div class="label">SELL · Amaran pegangan</div></div>
+<div class="card"><div class="num" id="wait">—</div><div class="label">WAIT · Belum cukup syarat</div></div>
+</div>
 <div class="actions"><a class="btn" href="https://kucoin-spot-scanner-cg5pammhujzjjy3taf4mps.streamlit.app/" target="_blank" rel="noopener">Buka scanner penuh ↗</a><button class="btn secondary" id="reload" type="button">Muat semula</button></div>
-<div class="note">Paparan signal dan kiraan sebenar dimuatkan daripada scanner KuCoin sedia ada di bawah. Signal ialah alat saringan sahaja, bukan arahan automatik untuk membeli atau menjual.</div>
-<div class="section"><h2>Live scanner</h2><span style="font-size:11px;color:#9aa9bf">KuCoin · 1H + 4H</span></div>
-<div class="note"><strong style="color:#f3f6fb">Scanner live dibuka secara berasingan</strong><br>Untuk memastikan scanner boleh dimuatkan dengan betul, buka aplikasi scanner melalui butang “Buka scanner penuh” di atas. Paparan dalam halaman ini belum menerima kiraan signal live.</div>
-</main><footer>KuCoin Spot Monitor · Public market data · No trade execution</footer>
+<div class="note" id="updated">Menunggu data scanner…</div>
+<div class="section"><h2>Small-Cap Hunter</h2><span style="font-size:11px;color:#9aa9bf">Kategori pemantauan</span></div>
+<div class="hunters">
+<div class="hunter"><b id="early">—</b><span>Early Momentum</span></div><div class="hunter"><b id="accum">—</b><span>Accumulation Watch</span></div><div class="hunter"><b id="breakout">—</b><span>Breakout Watch</span></div><div class="hunter"><b id="confirmed">—</b><span>Confirmed Entry</span></div>
+</div>
+<div class="section"><h2>Senarai signal</h2><span id="total" style="font-size:11px;color:#9aa9bf">— coin</span></div>
+<div class="controls"><select id="filter"><option>Semua</option><option>BUY</option><option>WATCH</option><option>SELL</option><option>WAIT</option></select><input id="search" placeholder="Cari coin, contoh USELESS"></div>
+<div class="list" id="coins"><div class="note">Data live belum diterbitkan. Buka scanner dan jalankan Scan sekarang selepas konfigurasi sambungan dibuat.</div></div>
+</main><footer>KuCoin Spot Monitor · Data pasaran awam · Tiada auto-trading</footer>
 <script>
-document.getElementById('reload').addEventListener('click',()=>window.location.reload());
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+const DATA_URL='https://raw.githubusercontent.com/hanifmuslimismail/kucoin-spot-monitor/main/data/signals.json';
+let snapshot=null;
+const fmt=(v)=>v==null||v===''?'—':Number(v).toLocaleString('en-US',{maximumFractionDigits:8});
+function render(){
+ if(!snapshot)return;
+ const c=snapshot.counts||{},h=snapshot.hunter_counts||{};
+ for(const k of ['BUY','WATCH','SELL','WAIT'])document.getElementById(k.toLowerCase()).textContent=c[k]??0;
+ document.getElementById('early').textContent=h['Early Momentum Watch']??0;
+ document.getElementById('accum').textContent=h['Accumulation Watch']??0;
+ document.getElementById('breakout').textContent=h['Breakout Watch']??0;
+ document.getElementById('confirmed').textContent=h['Confirmed Entry']??0;
+ document.getElementById('updated').textContent='Scan terakhir: '+(snapshot.updated_at||'Tidak diketahui')+' · Data daripada scanner KuCoin';
+ const rows=snapshot.coins||[];document.getElementById('total').textContent=rows.length+' baris';
+ const filter=document.getElementById('filter').value,term=document.getElementById('search').value.trim().toUpperCase();
+ const selected=rows.filter(x=>(filter==='Semua'||x.Signal===filter)&&(!term||String(x.Coin||'').toUpperCase().includes(term)));
+ document.getElementById('coins').innerHTML=selected.length?selected.map(x=>'<article class="coin"><div class="coinhead"><span class="pair">'+(x.Coin||'—')+' · '+(x.Timeframe||'')+'</span><span class="pill '+(x.Signal||'')+'">'+(x.Signal||'—')+'</span></div><div class="meta"><span>Hunter: '+(x['Hunter Category']||'—')+'</span><span>Setup: '+(x['Jenis Setup']||'—')+'</span><span>Price: '+fmt(x.Price)+'</span><span>Vol: '+fmt(x['Volume Ratio'])+'×</span><span>Liquidity: '+fmt(x['Liquidity Score'])+'/100</span><span>Cap: '+(x['Market Cap (USD)']?('$'+fmt(x['Market Cap (USD)'])):'—')+'</span></div><div class="reason">'+(x.Reason||'')+'</div></article>').join(''):'<div class="note">Tiada coin sepadan dengan pilihan ini.</div>';
+}
+async function load(){
+ try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Snapshot belum tersedia');snapshot=await r.json();render();document.getElementById('status').textContent='● DATA DIKEMAS KINI';}
+ catch(e){document.getElementById('status').textContent='● MENUNGGU DATA';document.getElementById('updated').textContent='Sambungan dashboard belum diaktifkan. Selesaikan konfigurasi token pada Streamlit Secrets.';}
+}
+document.getElementById('reload').addEventListener('click',load);
+document.getElementById('filter').addEventListener('change',render);
+document.getElementById('search').addEventListener('input',render);
+load();setInterval(load,30000);
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
