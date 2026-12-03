@@ -21,10 +21,9 @@ h1{font-size:25px;margin:20px 0 6px}p{color:var(--muted);line-height:1.5;margin:
 <div class="actions"><a class="btn" href="https://kucoin-scanner-cg5pammhuzijy3at4mps.streamlit.app" target="_blank" rel="noopener">Buka scanner penuh ↗</a><button class="btn secondary" id="reload" type="button">Muat semula</button></div>
 <div class="note">Paparan signal dan kiraan sebenar dimuatkan daripada scanner KuCoin sedia ada di bawah. Signal ialah alat saringan sahaja, bukan arahan automatik untuk membeli atau menjual.</div>
 <div class="section"><h2>Live scanner</h2><span style="font-size:11px;color:#9aa9bf">KuCoin · 1H + 4H</span></div>
-<div class="frame-wrap"><iframe id="scanner" title="KuCoin Spot Signal Scanner" src="https://kucoin-scanner-cg5pammhuzijy3at4mps.streamlit.app/?embed=true" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div>
+<div class="note"><strong style="color:#f3f6fb">Scanner live dibuka secara berasingan</strong><br>Untuk memastikan scanner boleh dimuatkan dengan betul, buka aplikasi scanner melalui butang “Buka scanner penuh” di atas. Paparan dalam halaman ini belum menerima kiraan signal live.</div>
 </main><footer>KuCoin Spot Monitor · Public market data · No trade execution</footer>
 <script>
-const frame=document.getElementById('scanner');
-document.getElementById('reload').addEventListener('click',()=>{frame.src='https://kucoin-scanner-cg5pammhuzijy3at4mps.streamlit.app/?embed=true&v='+Date.now()});
+document.getElementById('reload').addEventListener('click',()=>window.location.reload());
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script></body></html>
