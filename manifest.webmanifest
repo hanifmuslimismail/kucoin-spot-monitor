@@ -1,0 +1,1 @@
+{"name":"KuCoin Spot Monitor","short_name":"KuCoin Monitor","description":"Pemantau KuCoin Spot Signal Scanner","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#080d18","theme_color":"#080d18","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
